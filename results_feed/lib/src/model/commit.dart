@@ -191,7 +191,9 @@ class Change implements Comparable {
       this.patchset,
       this.approved,
       this.active)
-      : changesText = '$previousResult -> $result (expected $expected)',
+      : changesText = previousResult == result
+            ? '$previousResult -> $result (changed expectation $expected)'
+            : '$previousResult -> $result (expected $expected)',
         configurationsText = configurations.text;
 
   Change.fromDocument(firestore.DocumentSnapshot document)

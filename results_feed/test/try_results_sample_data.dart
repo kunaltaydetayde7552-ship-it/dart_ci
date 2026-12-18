@@ -49,8 +49,8 @@ final tryResultsCreateComponentSampleData = <String, dynamic>{
     'configurations': ['analyzer-asserts-win', 'analyzer-asserts-linux'],
     'name': 'pkg/front_end/test/fasta/analyze_test',
     'patchset': 2,
-    'result': 'CompileTimeError',
-    'expected': 'Pass',
+    'result': 'Pass',
+    'expected': 'CompileTimeError',
     'previous_result': 'Pass'
   },
   'try_results/try_result_3': {

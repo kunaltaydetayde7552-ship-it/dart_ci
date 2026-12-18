@@ -106,7 +106,7 @@ void main() {
     final analyzerGroup = results.configurationGroup('analyzer...');
     final analyzerGroupCheckbox = checkbox(analyzerGroup);
     final secondResultGroup = results.resultsGroup(
-        analyzerGroup, 'Pass -> CompileTimeError (expected Pass)');
+        analyzerGroup, 'Pass -> Pass (changed expectation CompileTimeError)');
     final secondResultGroupCheckbox = checkbox(secondResultGroup);
     expect(analyzerGroupCheckbox, exists);
     expect(secondResultGroupCheckbox, exists);
