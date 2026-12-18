@@ -74,7 +74,7 @@
           <div *ngFor="let configuration of change.configurations.configurations">
             {{configuration}}
             <a
-                href="https://dart-ci.web.app/#showLatestFailures=false&test={{change.name}}&configurations={{configuration}}"
+                href="https://dart-current-results.web.app/?filter={{change.name}}&showAll=true"
                 target="_blank">
               history
             </a>

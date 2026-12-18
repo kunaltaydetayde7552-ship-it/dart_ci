@@ -144,7 +144,10 @@ class _ExpandableResultState extends State<ExpandableResult> {
                     onPressed: () => url_launcher.launchUrl(
                       Uri(
                         path: '/',
-                        fragment: 'showLatestFailures=false&test=$name',
+                        queryParameters: <String, String>{
+                          'filter': name,
+                          'showAll': 'true',
+                        },
                       ),
                     ),
                   ),

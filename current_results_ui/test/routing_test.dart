@@ -146,6 +146,32 @@ void main() {
     expect(queryResults.createResultsStreamCalled, isTrue);
   });
 
+  testWidgets('History route uses the all-results filter contract', (
+    WidgetTester tester,
+  ) async {
+    await pumpTestWidget(tester);
+
+    router.push(Uri(
+      path: '/',
+      queryParameters: <String, String>{
+        'filter': 'foo/bar & baz',
+        'showAll': 'true',
+      },
+    ).toString());
+    await tester.pumpAndSettle();
+
+    final resultsScreen = tester.widget<ResultsView>(find.byType(ResultsView));
+    expect(resultsScreen.filter.terms, equals(['foo/bar & baz']));
+    expect(
+      router.routeInformationProvider.value.uri.queryParameters,
+      equals({'filter': 'foo/bar & baz', 'showAll': 'true'}),
+    );
+    expect(
+      router.routeInformationProvider.value.uri.fragment,
+      isEmpty,
+    );
+  });
+
   testWidgets('Routing works for default route', (WidgetTester tester) async {
     await pumpTestWidget(tester);
 

@@ -14,7 +14,7 @@ import '../services/build_service.dart';
   template: '''
             {{configuration}}
             <a
-            href="https://dart-ci.web.app/#showLatestFailures=false&test={{test}}&configurations={{configuration}}"
+            href="https://dart-current-results.web.app/?filter={{test}}&showAll=true"
             target="_blank">history</a>
             <a *ngIf="build != null"
             href="https://current-results-qvyo5rktwa-uc.a.run.app/log/{{build.builder}}/{{configuration}}/{{build.buildNumber}}/{{test}}"
